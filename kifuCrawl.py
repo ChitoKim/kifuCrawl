@@ -8,5 +8,8 @@ def getKifu(url):
 
   #print(soup)
   sgf = soup.find('div', id='gibo').text
+  title = soup.find('div', id='textarea').text.split("---")[0]
+  title = title.replace('\n', '')
+  title = title.replace('\t', '')
   #print(sgf)
-  return sgf
+  return (sgf, title)
